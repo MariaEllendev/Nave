@@ -1,0 +1,108 @@
+/* Remove margens, paddings e define box-sizing padrão, com base 
+no que apredemos em aula*/
+* {
+  margin: 0; /* Remove margens padrão dos navegadores */
+  padding: 0; /* Remove espaçamentos internos padrão */
+  box-sizing: border-box; /* Inclui padding e borda na largura total dos elementos */
+}
+
+/*facilitar manutenção */
+:root {
+  --cor-fundo: #0e1018;         /* Cor de fundo da página (estilo nave) */
+  --cor-texto: #ffffff;         /* Cor padrão do texto */
+  --cor-alerta: #eb3c3c;        /* Vermelho para o alerta */
+  --cor-botao: #7f1eac;         /* Cor dos botões */
+  --cor-hover: #000000;         /* Cor ao passar o mouse nos botões */
+  --cor-ajuda: #ffffff;         /* Cor do botão de ajuda flutuante */
+  --cor-caixa: #191c20;         /* Cor de fundo das caixas internas */
+}
+
+/*estilo do corpo- onde fica dentro dos paineis */
+body {
+  font-family: Arial, sans-serif;       /* Fonte simples e legível */
+  background-color: var(--cor-fundo);   /* Usa variável de fundo */
+  color: var(--cor-texto);              /* Usa variável de texto */
+  height: 100vh;                        /* Ocupa toda a altura da tela */
+}
+
+/* flexbox do painel/ os 3 bem vindo, os 3 botões e o status */
+.painel {
+  margin: 0 auto;
+display: block;
+  height: 500px;
+  width: 700px;
+  display: flex;                /* Ativa Flexbox */
+  flex-direction: column;       /* Organiza os filhos em coluna */
+  align-items: center;          /* Centraliza horizontalmente */
+  gap: 30px;                    /* Espaço entre os elementos internos */
+  padding: 30px;  
+  border:2px solid gray;   
+  background-color:#2a2a47 ;           /* Espaçamento interno do painel */
+}
+
+/*Estrutura do visor(Bem vindo, cadete)*/
+.visor-principal {
+  position: relative;                 /* Necessário para posicionar o alerta dentro */
+  background-color: var(--cor-caixa);/* Fundo escuro para o visor */
+  padding: 100px;                      /* Espaçamento interno */
+  width: 80%;                         /* Largura relativa à tela */
+  border-radius: 5px;               /* Cantos arredondados */
+  text-align: center;                /* Centraliza o texto */
+}
+
+/* posição botão de alerta */
+.indicador-alerta {
+  position: absolute;                /* Posiciona em relação ao visor */
+  top: 5px;                         /* Distância do topo */
+  right: 5px;                       /* Distância da direita */
+  background-color: var(--cor-alerta); /* Cor de fundo de alerta */
+  padding: 5px 5px;                 /* Espaçamento interno */
+  border-radius: 5px;                /* Cantos arredondados */
+  font-weight: bold;                /* Texto em negrito */
+}
+
+
+.botoes-container {
+  display: flex;                    /* Ativa Flexbox */
+  justify-content: center;         /* Centraliza os botões horizontalmente */
+  gap: 20px;                        /* Espaço entre os botões */
+}
+
+/* estilo individual dos botões */
+.botao {
+  background-color: var(--cor-botao); /* Cor de fundo do botão */
+  padding: 5px 10px;                 /* Espaçamento interno */
+  border-radius: 4px;                 /* Cantos arredondados */
+  cursor: pointer;                    /* Cursor de mão ao passar o mouse */
+  font-weight: bold;                 /* Texto em negrito */
+  transition: background-color 0.3s;  /* Transição suave ao mudar cor */
+}
+
+
+.botao:hover {
+  background-color: var(--cor-hover); 
+}
+
+/* informações nave */
+.info-nave {
+    text-align: center; /*Centralizar texto*/
+  background-color: var(--cor-caixa); /* Fundo escuro para destaque */
+  padding: 60px;                      /* Espaçamento interno */
+  width: 80%;                         /* Largura relativa à tela */
+  border-radius: 5px;               /* Cantos arredondados */
+  text-align: left;                  /* Alinha texto à esquerda */
+}
+
+/* botão de ajuda com posicionamento fixo */
+.ajuda-flutuante {
+  position: fixed;                   /* Fica fixo na tela mesmo com rolagem */
+  bottom: 20px;                      /* Distância do fundo da tela */
+  left: 20px;                        /* Distância da esquerda da tela */
+  background-color: var(--cor-ajuda);/* Cor de fundo do botão */
+  color: var(--cor-fundo);           /* Cor do texto (contraste) */
+  padding: 10px 15px;                /* Espaçamento interno */
+  border-radius: 50%;                /* Formato circular */
+  font-size: 20px;                   /* Tamanho do texto */
+  font-weight: bold;                /* Texto em negrito */
+  cursor: pointer;                   /* Cursor de mão */
+}
